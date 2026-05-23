@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restore Account</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .dark .glass-card {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+    <script>
+        tailwind.config = { darkMode: 'class' }
+    </script>
+</head>
+
+<body class="bg-gradient-to-br from-slate-50 to-blue-100 dark:from-gray-950 dark:to-slate-900 min-h-screen flex items-center justify-center px-4 transition-colors duration-500">
+
+    <button onclick="toggleDarkMode()"
+        class="fixed top-6 right-6 bg-white dark:bg-slate-800 p-2.5 rounded-full shadow-lg hover:scale-110 transition-all border border-slate-200 dark:border-slate-700">
+        <span class="dark:hidden text-xl">🌙</span>
+        <span class="hidden dark:inline text-xl">☀️</span>
+    </button>
+
+    <div class="w-full max-w-lg glass-card shadow-2xl rounded-[2rem] overflow-hidden">
+        
+        <div class="pt-8 pb-4 text-center">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-blue-600 rounded-2xl mb-4 shadow-lg shadow-blue-500/30">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+            </div>
+            <h2 class="text-2xl font-extrabold text-slate-800 dark:text-white">Restore Account</h2>
+            <p class="text-slate-500 dark:text-slate-400 text-sm mt-2">Welcome back! Please verify your identity.</p>
+        </div>
+
+        <form id="form" class="p-6 md:p-8 space-y-5" method="post" action="/restore-account">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 ml-1">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="John Doe"
+                        class="w-full px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 outline-none transition-all dark:text-white">
+                    <p id="nameError" class="text-red-500 text-[10px] hidden"></p>
+                </div>
+
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 ml-1">Phone</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000"
+                        class="w-full px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 outline-none transition-all dark:text-white">
+                    <p id="phoneError" class="text-red-500 text-[10px] hidden"></p>
+                </div>
+            </div>
+
+            <div class="space-y-1.5">
+                <label class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 ml-1">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="john@example.com"
+                    class="w-full px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 outline-none transition-all dark:text-white">
+                <p id="emailError" class="text-red-500 text-[10px] hidden"></p>
+            </div>
+
+            <div class="space-y-1.5">
+                <label class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 ml-1">Reason for Restoration</label>
+                <textarea id="reason" rows="3" name="reason" maxlength="200"
+                    class="w-full px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 outline-none transition-all dark:text-white resize-none"
+                    placeholder="Briefly tell us why you're returning..."></textarea>
+                <div class="flex justify-between items-center px-1">
+                    <span id="reasonError" class="text-red-500 text-[10px]"></span>
+                    <span id="charCount" class="text-slate-400 text-[10px] font-bold">0/200</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 ml-1">New Password</label>
+                    <div class="relative">
+                        <input type="password" id="password" name="password"
+                            class="w-full px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 outline-none transition-all dark:text-white pr-10">
+                        <button type="button" onclick="togglePassword('password')" class="absolute right-3 top-1/2 -translate-y-1/2 opacity-50 hover:opacity-100 transition-opacity">👁️</button>
+                    </div>
+                    <div id="strengthBar" class="h-1 w-full bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden mt-2">
+                        <div id="strengthProgress" class="h-full w-0 transition-all duration-500"></div>
+                    </div>
+                    <p id="strength" class="text-[10px] font-bold uppercase tracking-tight"></p>
+                </div>
+
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 ml-1">Confirm</label>
+                    <div class="relative">
+                        <input type="password" id="confirmPassword" name="cnfPasswd"
+                            class="w-full px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 outline-none transition-all dark:text-white pr-10">
+                        <button type="button" onclick="togglePassword('confirmPassword')" class="absolute right-3 top-1/2 -translate-y-1/2 opacity-50 hover:opacity-100 transition-opacity">👁️</button>
+                    </div>
+                    <p id="confirmError" class="text-red-500 text-[10px] hidden"></p>
+                </div>
+            </div>
+
+            <button type="submit"
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-2xl shadow-xl shadow-blue-500/40 transform active:scale-[0.98] transition-all duration-200 mt-2">
+                Restore My Account
+            </button>
+
+        </form>
+    </div>
+
+    <script>
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+        }
+
+        function togglePassword(id) {
+            const input = document.getElementById(id);
+            input.type = input.type === "password" ? "text" : "password";
+        }
+
+        // Character counter logic
+        const reason = document.getElementById('reason');
+        const charCount = document.getElementById('charCount');
+        reason.addEventListener('input', () => {
+            charCount.textContent = reason.value.length + "/200";
+            if(reason.value.length >= 200) charCount.classList.add('text-red-500');
+            else charCount.classList.remove('text-red-500');
+        });
+
+        // Advanced Password strength logic
+        const password = document.getElementById('password');
+        const strengthText = document.getElementById('strength');
+        const strengthBar = document.getElementById('strengthProgress');
+
+        password.addEventListener('input', () => {
+            let val = password.value;
+            let score = 0;
+            
+            if (val.length > 0) score = 1; // Weak
+            if (val.length > 6 && /[A-Z]/.test(val) && /\d/.test(val)) score = 2; // Medium
+            if (val.length > 8 && /[@$!%*?&]/.test(val)) score = 3; // Strong
+
+            const states = [
+                { width: '0%', color: 'bg-transparent', text: '', textColor: 'transparent' },
+                { width: '33%', color: 'bg-red-500', text: 'Weak Security', textColor: '#ef4444' },
+                { width: '66%', color: 'bg-orange-500', text: 'Medium Security', textColor: '#f59e0b' },
+                { width: '100%', color: 'bg-emerald-500', text: 'Strong Security', textColor: '#10b981' }
+            ];
+
+            const current = states[score];
+            strengthBar.style.width = current.width;
+            strengthBar.className = `h-full transition-all duration-500 ${current.color}`;
+            strengthText.textContent = current.text;
+            strengthText.style.color = current.textColor;
+        });
+    </script>
+
+</body>
+</html>

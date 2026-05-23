@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archived Users | SaaS Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style> body { font-family: 'Inter', sans-serif; } </style>
+</head>
+<body class="bg-slate-50 min-h-screen p-6 md:p-12">
+
+    <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-center justify-between mb-10 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-indigo-600 font-semibold text-sm mb-2">
+                    <a href="/superuser-dashboard" class="hover:underline">Dashboard</a>
+                    <span>/</span>
+                    <span class="text-slate-400">Trash</span>
+                </div>
+                <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">Deleted Accounts</h1>
+                <p class="text-slate-500 mt-1">Review, restore, or permanently purge deleted user data.</p>
+            </div>
+            
+            <a href="/user-data" class="inline-flex items-center px-4 py-2 bg-white border border-slate-200 text-slate-700 font-bold rounded-xl hover:bg-slate-50 transition-all shadow-sm">
+                View Active Users
+            </a>
+        </div>
+
+        <% if(deleteuserData.length === 0) { %>
+            <div class="bg-white rounded-3xl p-20 text-center border border-dashed border-slate-300">
+                <div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4 text-slate-400">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                </div>
+                <h2 class="text-xl font-bold text-slate-900">Trash is empty</h2>
+                <p class="text-slate-500">No deleted users were found in the database.</p>
+            </div>
+        <% } %>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <% deleteuserData.forEach(u => { %>
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
+                    
+                    <div class="p-6 flex-1">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 bg-slate-100 rounded-2xl flex items-center justify-center text-slate-400 font-bold">
+                                <%= u.name.charAt(0).toUpperCase() %>
+                            </div>
+                            <span class="px-3 py-1 bg-red-50 text-red-600 text-[10px] font-black uppercase tracking-widest rounded-lg border border-red-100">
+                                Deleted
+                            </span>
+                        </div>
+
+                        <h2 class="text-xl font-bold text-slate-900 truncate"><%= u.name %></h2>
+                        <p class="text-sm text-slate-500 mb-6 truncate"><%= u.email %></p>
+
+                        <div class="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                            <div class="flex justify-between text-xs">
+                                <span class="text-slate-400 font-semibold uppercase">Broker</span>
+                                <span class="text-slate-700 font-bold"><%= u.broker %></span>
+                            </div>
+                            <div class="flex justify-between text-xs">
+                                <span class="text-slate-400 font-semibold uppercase">Verification</span>
+                                <% if(u.verification === 'verified' || u.verification === true) { %>
+                                    <span class="text-emerald-600 font-bold">Verified</span>
+                                <% } else { %>
+                                    <span class="text-amber-600 font-bold">Pending</span>
+                                <% } %>
+                            </div>
+                            <div class="pt-2 border-t border-slate-200">
+                                <span class="text-[10px] text-slate-400 font-bold uppercase block mb-1">Reason for removal</span>
+                                <p class="text-xs text-red-600 font-medium italic">"<%= u.reason %>"</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 bg-slate-50 border-t border-slate-100 grid grid-cols-2 gap-3">
+                        <form action="/restore-user/<%= u._id %>" method="get">
+                            <button type="submit" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl transition-all shadow-md shadow-indigo-100 flex items-center justify-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                                Restore
+                            </button>
+                        </form>
+
+                        <form action="/permanent-delete/<%= u._id %>" method="get" onsubmit="return confirm('This action is IRREVERSIBLE. Purge user data?')">
+                            <button type="submit" class="w-full py-2.5 bg-white border border-red-200 text-red-600 hover:bg-red-50 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                Purge
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            <% }) %>
+        </div>
+    </div>
+
+</body>
+</html>

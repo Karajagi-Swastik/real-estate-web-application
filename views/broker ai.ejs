@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant | DashCore</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col items-center p-6">
+
+    <div class="w-full max-w-3xl">
+        <div class="flex items-center gap-4 mb-8">
+            <div class="w-12 h-12 bg-indigo-600 rounded-2xl flex items-center justify-center shadow-lg shadow-indigo-200">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                </svg>
+            </div>
+            <h1 class="text-2xl font-extrabold text-slate-800 tracking-tight">AI Knowledge Base</h1>
+        </div>
+
+        <% if (response) { %>
+            <div class="mb-6 space-y-4 animate-in fade-in duration-500">
+                <div class="flex justify-end">
+                    <div class="bg-indigo-600 text-white px-6 py-3 rounded-[2rem] rounded-tr-none shadow-md max-w-[80%]">
+                        <p class="text-sm font-medium"><%= prompt %></p>
+                    </div>
+                </div>
+                
+                <div class="flex justify-start">
+                    <div class="glass border border-slate-200 text-slate-700 px-6 py-4 rounded-[2rem] rounded-tl-none shadow-sm max-w-[90%] leading-relaxed">
+                        <span class="block text-[10px] font-bold uppercase tracking-widest text-indigo-500 mb-2">AI Response</span>
+                        <p class="text-sm"><%= response %></p>
+                    </div>
+                </div>
+            </div>
+        <% } %>
+
+        <div class="glass border border-slate-200 p-2 rounded-[2.5rem] shadow-xl sticky bottom-6">
+            <form action="/ask" method="POST" class="flex items-center gap-2">
+                <input type="text" name="prompt" required placeholder="Ask me anything..." 
+                    class="flex-1 bg-transparent px-6 py-3 outline-none text-slate-700 placeholder:text-slate-400">
+                <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white p-3 rounded-full transition-all active:scale-90 shadow-lg shadow-indigo-200">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

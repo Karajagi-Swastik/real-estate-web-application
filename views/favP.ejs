@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fav Post And Contact</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body>
+  <div class="flex justify-between items-center mb-4">
+    <h2 class="text-xl font-bold text-gray-800">Your Fav Post's And Contacts</h2>
+  </div>
+
+  <!-- POSTS -->
+  <div class="mb-10">
+    <h2 class="text-2xl font-bold text-gray-800 mb-6">Your Posts</h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <% if (post1 && post1.length) { %>
+        <% post1.forEach(post=> { %>
+
+          <div
+            class="bg-white rounded-xl shadow hover:shadow-xl transition duration-300 overflow-hidden flex flex-col group">
+
+            <!-- IMAGE -->
+            <a href="/property/<%= post._id %>">
+              <div class="h-52 overflow-hidden">
+                <% if (post.media?.length && post.media[0]?.data) { %>
+                  <img src="data:<%= post.media[0].contentType %>;base64,<%= post.media[0].data.toString('base64') %>"
+                    class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                  <% } else { %>
+                    <div class="w-full h-full flex items-center justify-center bg-gray-200 text-gray-500">
+                      No Image
+                    </div>
+                    <% } %>
+              </div>
+            </a>
+
+            <!-- CONTENT -->
+            <div class="p-4 flex flex-col flex-grow">
+
+              <h2 class="text-lg font-semibold text-gray-800 group-hover:text-blue-600 transition">
+                <%= post.title %>
+              </h2>
+
+              <p class="text-sm text-gray-500 mt-1">📍 <%= post.location %>
+              </p>
+              <p class="text-sm text-blue-600 mt-1">📞 <%= post.contact_details %>
+              </p>
+
+              <div class="mt-auto"></div>
+
+              <!-- ACTIONS -->
+              <div class="flex justify-between mt-4 pt-3 border-t">
+
+                <a href="/account/<%=user.id%>/remove-fav-post/<%= post._id %>"
+                  onclick="return confirm('Delete this post?')"
+                  class="text-sm bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">
+                  Remove
+                </a>
+              </div>
+
+            </div>
+          </div>
+
+          <% }) %>
+            <% } else { %>
+              <p class="text-gray-500">No posts found.</p>
+              <% } %>
+    </div>
+  </div>
+
+
+  <!-- CONTACTS -->
+  <div>
+    <h2 class="text-2xl font-bold text-gray-800 mb-6">Your Contacts</h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <% if (contactP && contactP.length) { %>
+        <% contactP.forEach(item=> { %>
+
+          <div
+            class="bg-white rounded-xl shadow hover:shadow-xl transition duration-300 overflow-hidden flex flex-col group">
+
+            <a href="/contact/<%= item._id %>">
+
+              <!-- IMAGE -->
+              <div class="h-52 overflow-hidden">
+                <% if (item.image?.data) { %>
+                  <img src="data:<%= item.image.contentType %>;base64,<%= item.image.data.toString('base64') %>"
+                    class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                  <% } else { %>
+                    <div class="w-full h-full flex items-center justify-center bg-gray-200 text-gray-500">
+                      No Image
+                    </div>
+                    <% } %>
+              </div>
+
+              <!-- CONTENT -->
+              <div class="p-4 flex flex-col flex-grow">
+
+                <h2 class="text-lg font-semibold text-gray-800 group-hover:text-blue-600 transition">
+                  <%= item.name %>
+                </h2>
+
+                <p class="text-sm text-gray-500">
+                  <%= item.role %>
+                </p>
+                <p class="text-sm text-gray-600 mt-1 line-clamp-2">
+                  <%= item.about_contact %>
+                </p>
+
+              </div>
+
+            </a>
+            <div class="flex justify-between mb-4 pt-3 border-t">
+            
+
+              <a href="/account/<%=user.id%>/remove-fav-contact/<%= item._id %>"
+                onclick="return confirm('Delete this contact?')"
+                class="text-sm bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">
+                remove
+              </a>
+            </div>
+          </div>
+
+          <% }) %>
+            <% } else { %>
+              <p class="text-gray-500">No contacts found.</p>
+              <% } %>
+
+    </div>
+</body>
+
+</html>

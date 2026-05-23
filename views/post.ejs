@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= post1.title %></title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+<div class="max-w-7xl mx-auto px-4 py-6">
+
+  <!-- HEADER -->
+  <div class="mb-6">
+    <h1 class="text-2xl sm:text-3xl md:text-5xl font-bold text-gray-800">
+      <%= post1.title %>
+    </h1>
+
+    <p class="text-gray-500 mt-2 text-sm sm:text-lg">
+      📍 <%= post1.location %>
+    </p>
+  </div>
+
+  <!-- HERO + GRID -->
+  <% if (post1.media && post1.media.length) { %>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+
+      <!-- MAIN IMAGE -->
+      <div>
+        <% if (post1.media[0] && post1.media[0].data) { %>
+          <img
+            onclick="openModal(this.src)"
+            src="data:<%= post1.media[0].contentType %>;base64,<%= post1.media[0].data.toString('base64') %>"
+            class="w-full h-64 md:h-full object-cover rounded-2xl shadow-lg cursor-pointer hover:scale-[1.02] transition"
+          />
+        <% } %>
+      </div>
+
+      <!-- SIDE IMAGES -->
+      <div class="grid grid-cols-2 gap-4">
+        <% post1.media.slice(1,5).forEach(function(item){ %>
+          <% if(item && item.data){ %>
+            <img
+              onclick="openModal(this.src)"
+              src="data:<%= item.contentType %>;base64,<%= item.data.toString('base64') %>"
+              class="w-full h-32 md:h-40 object-cover rounded-xl shadow cursor-pointer hover:scale-105 transition"
+            />
+          <% } %>
+        <% }) %>
+      </div>
+
+    </div>
+
+  <% } %>
+
+  <!-- DETAILS -->
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+    <!-- DESCRIPTION -->
+    <div class="lg:col-span-2 bg-white p-5 sm:p-6 rounded-2xl shadow hover:shadow-xl transition">
+
+      <h2 class="text-xl font-semibold mb-3 text-gray-800">
+        Description
+      </h2>
+
+      <p class="text-gray-600 leading-relaxed text-sm sm:text-base">
+        <%= post1.description %>
+      </p>
+
+    </div>
+
+    <!-- INFO CARD -->
+    <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-lg space-y-4 
+                sticky top-6 h-fit transition hover:shadow-2xl">
+
+      <h2 class="text-xl font-bold text-gray-800 border-b pb-2">
+        Property Info
+      </h2>
+
+      <div class="space-y-2 text-sm sm:text-base">
+
+        <p>👤 <span class="font-semibold">Owner:</span> <%= post1.dealer_name %></p>
+
+        <p class="text-blue-600">
+          📞 <span class="font-semibold">Contact:</span> <%= post1.contact_details %>
+        </p>
+
+        <p class="text-green-600 font-semibold text-lg">
+          💰 ₹ <%= post1.price %>
+        </p>
+
+        <p class="text-purple-600">
+          📌 <span class="font-semibold">Status:</span> <%= post1.status %>
+        </p>
+
+        <p class="text-gray-400 text-xs sm:text-sm">
+          🕒 <%= new Date(post1.uploadedAt).toDateString() %>
+        </p>
+
+      </div>
+
+    
+    </div>
+
+  </div>
+
+  <!-- ALL IMAGES GRID -->
+  <% if (post1.media && post1.media.length > 5) { %>
+    <div class="mt-10">
+      <h2 class="text-xl font-semibold mb-4 text-gray-800">More Photos</h2>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+        <% post1.media.slice(5).forEach(function(item){ %>
+          <% if(item && item.data){ %>
+            <img
+              onclick="openModal(this.src)"
+              src="data:<%= item.contentType %>;base64,<%= item.data.toString('base64') %>"
+              class="w-full h-40 object-cover rounded-xl shadow hover:scale-105 transition cursor-pointer"
+            />
+          <% } %>
+        <% }) %>
+      </div>
+    </div>
+  <% } %>
+
+</div>
+
+<!-- MODAL -->
+<div id="imageModal"
+     onclick="closeModal()"
+     class="fixed inset-0 bg-black bg-opacity-90 hidden items-center justify-center z-50">
+
+  <span class="absolute top-5 right-8 text-white text-4xl cursor-pointer">&times;</span>
+
+  <img id="modalImage"
+       onclick="event.stopPropagation()"
+       class="max-w-[90%] max-h-[80vh] object-contain rounded-lg shadow-xl">
+</div>
+
+<!-- SCRIPT -->
+<script>
+function openModal(src) {
+  const modal = document.getElementById('imageModal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+  document.getElementById('modalImage').src = src;
+}
+
+function closeModal() {
+  const modal = document.getElementById('imageModal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+}
+</script>
+
+</body>
+</html>

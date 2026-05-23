@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Secure Signup</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+                    animation: {
+                        fadeUp: "fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards",
+                        float: "float 6s ease-in-out infinite",
+                    },
+                    keyframes: {
+                        fadeUp: {
+                            "0%": { opacity: 0, transform: "translateY(20px)" },
+                            "100%": { opacity: 1, transform: "translateY(0)" }
+                        },
+                        float: {
+                            "0%,100%": { transform: "translateY(0px)" },
+                            "50%": { transform: "translateY(-15px)" }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .mesh-bg {
+            background-color: #4f46e5;
+            background-image:
+                radial-gradient(at 0% 0%, hsla(253, 16%, 7%, 1) 0, transparent 50%),
+                radial-gradient(at 50% 0%, hsla(225, 39%, 30%, 1) 0, transparent 50%),
+                radial-gradient(at 100% 0%, hsla(339, 49%, 30%, 1) 0, transparent 50%);
+        }
+
+        .dark .mesh-bg {
+            background-color: #0f172a;
+            background-image: none;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .dark .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+        }
+
+        .glass-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .glass-input:focus {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+    </style>
+</head>
+
+<body
+    class="min-h-screen flex items-center justify-center px-4 mesh-bg transition-colors duration-500 font-sans overflow-x-hidden">
+
+    <div class="absolute w-96 h-96 bg-indigo-500/20 rounded-full blur-[100px] -top-24 -left-24 animate-float"></div>
+    <div class="absolute w-96 h-96 bg-rose-500/10 rounded-full blur-[100px] -bottom-24 -right-24 animate-float"
+        style="animation-delay: 3s"></div>
+
+    <button onclick="toggleDarkMode()"
+        class="fixed top-6 right-6 z-50 p-3 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 text-white hover:bg-white/20 transition-all active:scale-90">
+        <span class="dark:hidden">🌙</span><span class="hidden dark:inline">☀️</span>
+    </button>
+
+    <div class="w-full max-w-lg z-10 animate-fadeUp">
+
+        <div class="text-center mb-8">
+            <h2 class="text-4xl font-extrabold text-white tracking-tight">Join the Network</h2>
+            <p class="text-indigo-100/60 mt-2 font-medium">Create a secure professional account</p>
+        </div>
+
+        <div class="glass-card rounded-[2.5rem] p-8 md:p-10 shadow-2xl">
+            <form action="/signup" method="POST" class="space-y-5" onsubmit="return validateForm()">
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="group">
+                        <label
+                            class="block text-xs font-bold text-indigo-200/50 uppercase tracking-widest ml-1 mb-2">Full
+                            Name</label>
+                        <input type="text" name="name" placeholder="John Doe" required
+                            class="glass-input w-full px-5 py-3.5 rounded-2xl text-white placeholder-white/20 outline-none">
+                    </div>
+
+                    <div class="group">
+                        <label
+                            class="block text-xs font-bold text-indigo-200/50 uppercase tracking-widest ml-1 mb-2">Phone</label>
+                        <input type="number" name="phone" id="phone" placeholder="10-12 digits" required
+                            class="glass-input w-full px-5 py-3.5 rounded-2xl text-white placeholder-white/20 outline-none">
+                    </div>
+                </div>
+
+                <div class="group">
+                    <label class="block text-xs font-bold text-indigo-200/50 uppercase tracking-widest ml-1 mb-2">Email
+                        Address</label>
+                    <input type="email" name="email" id="email" required pattern="^[^ ]+@[^ ]+\.[a-z]{2,3}$"
+                        placeholder="example@gmail.com"
+                        class="glass-input w-full px-5 py-3.5 rounded-2xl text-white placeholder-white/20 outline-none">
+                </div>
+                <div class="group">
+                    <label class="block text-xs font-bold text-indigo-200/50 uppercase tracking-widest ml-1 mb-2">Are
+                        you a Broker?</label>
+                    <select name="broker" id="broker"
+                        class="glass-input w-full px-5 py-3.5 rounded-2xl text-white outline-none appearance-none cursor-pointer">
+                        <option value="false" class="bg-indigo-900">No, I am a Client</option>
+                        <option value="true" class="bg-indigo-900">Yes, I am a Broker</option>
+                    </select>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="group relative">
+                        <label
+                            class="block text-xs font-bold text-indigo-200/50 uppercase tracking-widest ml-1 mb-2">Password</label>
+                        <div class="relative">
+                            <input type="password" name="password" id="password" placeholder="••••••••" required
+                                class="glass-input w-full px-5 py-3.5 rounded-2xl text-white placeholder-white/20 outline-none">
+                            <button type="button" onclick="togglePassword('password')"
+                                class="absolute right-4 top-1/2 -translate-y-1/2 text-white/30 hover:text-white transition-all">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="h-1.5 w-full bg-white/10 rounded-full mt-3 overflow-hidden">
+                            <div id="strength-bar" class="h-full w-0 transition-all duration-500 ease-out"></div>
+                        </div>
+                        <p id="strength" class="text-[10px] font-bold uppercase tracking-tighter mt-1.5 opacity-60"></p>
+                    </div>
+
+                    <div class="group relative">
+                        <label
+                            class="block text-xs font-bold text-indigo-200/50 uppercase tracking-widest ml-1 mb-2">Confirm</label>
+                        <div class="relative">
+                            <input type="password" name="confirmPassword" id="confirmPassword" placeholder="••••••••"
+                                required
+                                class="glass-input w-full px-5 py-3.5 rounded-2xl text-white placeholder-white/20 outline-none">
+                            <button type="button" onclick="togglePassword('confirmPassword')"
+                                class="absolute right-4 top-1/2 -translate-y-1/2 text-white/30 hover:text-white transition-all">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit"
+                    class="w-full bg-white text-indigo-950 font-black py-4 rounded-2xl hover:bg-indigo-50 transition-all duration-300 shadow-[0_10px_20px_-5px_rgba(255,255,255,0.3)] active:scale-[0.98] uppercase tracking-widest text-sm mt-4">
+                    Create Account
+                </button>
+
+            </form>
+
+            <div class="mt-8 pt-6 border-t border-white/10 text-center">
+                <p class="text-sm font-medium text-indigo-100/40">
+                    Already an elite member?
+                    <a href="/login" class="text-white font-bold hover:underline underline-offset-4 ml-1">Log In</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function togglePassword(id) {
+            const input = document.getElementById(id);
+            input.type = input.type === "password" ? "text" : "password";
+        }
+
+        const passwordInput = document.getElementById('password');
+        const strengthText = document.getElementById('strength');
+        const strengthBar = document.getElementById('strength-bar');
+
+        passwordInput.addEventListener('input', () => {
+            const val = passwordInput.value;
+            let strength = "Too Short";
+            let color = "bg-rose-500";
+            let width = "25%";
+
+            if (val.length > 6 && /[A-Z]/.test(val) && /\d/.test(val)) {
+                strength = "Moderate";
+                color = "bg-amber-500";
+                width = "60%";
+            }
+            if (val.length > 8 && /[A-Z]/.test(val) && /\d/.test(val) && /[@$!%*?&]/.test(val)) {
+                strength = "Highly Secure";
+                color = "bg-emerald-500";
+                width = "100%";
+            }
+            if (val.length === 0) { strength = ""; width = "0%"; }
+
+            strengthText.textContent = strength;
+            strengthText.style.color = color.replace('bg-', ''); // simple fallback
+            strengthBar.className = `h-full transition-all duration-500 ease-out ${color}`;
+            strengthBar.style.width = width;
+        });
+
+        function validateForm() {
+            const pass = document.getElementById('password').value;
+            const confirm = document.getElementById('confirmPassword').value;
+            const phone = document.getElementById('phone').value.trim();
+
+            if (!/^\d{10,12}$/.test(phone)) {
+                alert("Please enter a valid phone number (10-12 digits)");
+                return false;
+            }
+            if (pass !== confirm) {
+                alert("Passwords do not match");
+                return false;
+            }
+            return true;
+        }
+
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+        }
+        passwordInput.addEventListener('input', () => {
+            const val = passwordInput.value;
+            let strength = "Too Short";
+            let colorClass = "bg-rose-500";
+            let textColorClass = "text-rose-500";
+            let width = "25%";
+
+            if (val.length > 6 && /[A-Z]/.test(val) && /\d/.test(val)) {
+                strength = "Moderate";
+                colorClass = "bg-amber-500";
+                textColorClass = "text-amber-500";
+                width = "60%";
+            }
+            if (val.length > 8 && /[A-Z]/.test(val) && /\d/.test(val) && /[@$!%*?&]/.test(val)) {
+                strength = "Highly Secure";
+                colorClass = "bg-emerald-500";
+                textColorClass = "text-emerald-500";
+                width = "100%";
+            }
+
+            if (val.length === 0) {
+                strength = "";
+                width = "0%";
+            }
+
+            strengthText.textContent = strength;
+            // Remove old color classes and add the new one
+            strengthText.className = `text-[10px] font-bold uppercase tracking-tighter mt-1.5 ${textColorClass}`;
+            strengthBar.className = `h-full transition-all duration-500 ease-out ${colorClass}`;
+            strengthBar.style.width = width;
+        });
+    </script>
+
+</body>
+
+</html>

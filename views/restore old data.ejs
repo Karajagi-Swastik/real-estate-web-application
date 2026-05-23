@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restore Requests | Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .glass-header {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .row-hover:hover {
+            background-color: #f8fafc;
+            transition: all 0.2s;
+        }
+    </style>
+</head>
+
+<body class="bg-[#f8fafc] text-slate-900 min-h-screen">
+
+    <header class="h-20 glass-header sticky top-0 z-30 px-6 flex items-center justify-between">
+        <div class="flex items-center gap-4">
+            <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-200">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-xl font-extrabold tracking-tight">Restore Account's</h1>
+                <p class="text-xs text-slate-500 font-medium">Manage user account recovery applications</p>
+            </div>
+        </div>
+        <span class="bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 rounded-full">
+            <%= resData.length %> Total
+        </span>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-6">
+        <div class="bg-white rounded-[2rem] border border-slate-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50/50 border-b border-slate-100">
+                            <th class="px-6 py-4 text-[11px] font-bold text-slate-400 uppercase tracking-widest">User
+                                Details</th>
+                            <th class="px-6 py-4 text-[11px] font-bold text-slate-400 uppercase tracking-widest">Reason
+                                for Restore</th>
+                            <th class="px-6 py-4 text-[11px] font-bold text-slate-400 uppercase tracking-widest">Restore
+                                Date</th>
+                            <th
+                                class="px-6 py-4 text-[11px] font-bold text-slate-400 uppercase tracking-widest text-right">
+                                Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-50">
+                        <% if (resData.length> 0) { %>
+                            <% resData.forEach(user=> { %>
+                                <tr class="row-hover">
+                                    <td class="px-6 py-5">
+                                        <div class="flex items-center gap-3">
+                                            <div
+                                                class="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 font-bold border border-slate-200">
+                                                <%= user.email.charAt(0).toUpperCase() %>
+                                            </div>
+                                            <span class="text-sm font-semibold text-slate-700 tracking-tight">
+                                                <%= user.email %>
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-5">
+                                        <p class="text-sm text-slate-500 max-w-xs line-clamp-1 italic">
+                                            "<%= user.reason %>"
+                                        </p>
+                                    </td>
+                                    <td class="px-6 py-5">
+                                        <div class="flex flex-col">
+                                            <span class="text-sm font-bold text-slate-700">
+                                                <%= new Date(user.restoreAccountAt).toDateString() %>
+                                            </span>
+                                            <span
+                                                class="text-[10px] text-slate-400 font-medium uppercase">Scheduled</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-5 text-right">
+                                        <div class="flex justify-end gap-2">
+                                            <a href="/delete-restore-request/<%= user._id %>"
+                                                onclick="return confirm('Are you sure you want to dismiss this restore request?')"
+                                                class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-red-50 text-red-600 text-xs font-bold rounded-xl hover:bg-red-600 hover:text-white transition-all duration-300">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor"
+                                                    viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                        stroke-width="2"
+                                                        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                                </svg>
+                                                Delete Request
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                                    <% } else { %>
+                                        <tr>
+                                            <td colspan="4" class="px-6 py-20 text-center">
+                                                <div class="flex flex-col items-center">
+                                                    <div
+                                                        class="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mb-4">
+                                                        <svg class="w-8 h-8 text-slate-300" fill="none"
+                                                            stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path
+                                                                d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+                                                        </svg>
+                                                    </div>
+                                                    <p class="text-slate-400 font-medium italic">Inbox is empty. No
+                                                        pending restore requests.</p>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="mt-8 text-center">
+            <a href="/superuser-dashboard"
+                class="text-sm font-bold text-slate-400 hover:text-blue-600 transition-colors uppercase tracking-widest">
+                Return to Admin Console
+            </a>
+        </div>
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Contact</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+
+  <div class="w-full max-w-3xl bg-white shadow-lg rounded-lg p-8">
+    <h1 class="text-2xl font-bold mb-6 text-gray-700 text-center">Upload Contact Info</h1>
+
+    <form action="/upload-contact" method="post" enctype="multipart/form-data" class="space-y-4">
+      
+      <div>
+        <label for="name" class="block text-gray-600 font-medium mb-1">Name</label>
+        <input type="text" name="name" id="name" required 
+          class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400">
+      </div>
+
+      <div>
+        <label for="role" class="block text-gray-600 font-medium mb-1">Role</label>
+        <input type="text" name="role" id="role" required 
+          class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400">
+      </div>
+
+      <div>
+        <label for="contact" class="block text-gray-600 font-medium mb-1">Contact Details</label>
+        <textarea name="contact" id="contact" required 
+          class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"></textarea>
+      </div>
+
+      <div>
+        <label for="address" class="block text-gray-600 font-medium mb-1">Address</label>
+        <textarea name="address" id="address" required 
+          class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"></textarea>
+      </div>
+
+      <div>
+        <label for="about" class="block text-gray-600 font-medium mb-1">About</label>
+        <textarea name="about" id="about" required 
+          class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"></textarea>
+      </div>
+
+      <div>
+        <label for="services" class="block text-gray-600 font-medium mb-1">Services</label>
+        <textarea name="services" id="services" required 
+          class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"></textarea>
+      </div>
+
+      <div>
+        <label for="location" class="block text-gray-600 font-medium mb-1">Location</label>
+        <input type="text" name="location" id="location" required 
+          class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400">
+      </div>
+
+      <div>
+        <label for="files" class="block text-gray-600 font-medium mb-1">Upload Photo</label>
+        <input type="file" name="files" id="files"  required 
+          class="w-full border rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
+      </div>
+
+      <button type="submit" 
+        class="w-full bg-blue-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-600 transition">
+        Upload Contact
+      </button>
+    </form>
+  </div>
+
+</body>
+</html>
